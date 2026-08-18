@@ -34,7 +34,7 @@ const auth = async (req, res, next) => {
 
         } else {
             //Else of token is google token then do this
-            decodeData = jwt.decode(token)
+            decodeData = jwt.verify(token, { algorithms: ['RS256'] })
 
             req.userId = decodeData?.sub
         }
